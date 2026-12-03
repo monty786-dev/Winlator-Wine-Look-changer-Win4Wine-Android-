@@ -308,7 +308,7 @@ static int SkinApply(HWND t) {
     SetWindowPos(t, NULL, r0.left, r0.top + H, r1.right - r1.left, r1.bottom - r1.top, SWP_NOZORDER | SWP_NOACTIVATE);
     if (!GetWindowRect(t, &r1)) r1 = r0;
     x = r1.left; y = r1.top - H; w = r1.right - r1.left;
-    e->over = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE, L"WLCSkin", L"", WS_POPUP, x, y, w, H, NULL, NULL, g_inst, e);
+    e->over = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_LAYERED, L"WLCSkin", L"", WS_POPUP, x, y, w, H, NULL, NULL, g_inst, e);
     if (!e->over) {
         SetWindowLongW(t, GWL_STYLE, st);
         SetWindowPos(t, NULL, r0.left, r0.top, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
@@ -316,6 +316,7 @@ static int SkinApply(HWND t) {
         free(e); return 4;
     }
     g_skins[g_nskins++] = e;
+    SetLayeredWindowAttributes(e->over, 0, (BYTE)g_alpha, LWA_ALPHA);
     SkinRegion(e, w);
     ShowWindow(e->over, SW_SHOWNOACTIVATE);
     SkinZ(e);

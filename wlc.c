@@ -23,6 +23,7 @@ static void LoadConfig(void) {
     g_iconOver = RdI(L"icons", -1); if (g_iconOver < -1 || g_iconOver > 4) g_iconOver = -1;
     g_presetAll = RdI(L"presetall", 0); if (g_presetAll < 0 || g_presetAll > 25) g_presetAll = 0;
     g_showPin = RdI(L"showpin", 1); g_showShade = RdI(L"showshade", 1); g_showSnap = RdI(L"showsnap", 1); RecalcHide();
+    g_alpha = RdI(L"alpha", 255); if (g_alpha < 0) g_alpha = 0; if (g_alpha > 255) g_alpha = 255;
     g_auto = RdI(L"auto", RegDw(L"AutoSkin", 1)); g_sysApply = RdI(L"sys", RegDw(L"ApplySystem", 1)); g_bg = RdI(L"bg", 0);
     GetPrivateProfileStringW(L"cfg", L"exclude", L";explorer.exe;", g_exclude, 500, g_ini);
     if (g_exclude[0] != L';') wcscpy(g_exclude, L";explorer.exe;");
