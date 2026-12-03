@@ -22,6 +22,7 @@
 #define MAXIMG    48
 #define WM_SHOWAPP (WM_APP + 1)
 #define WM_QUITAPP (WM_APP + 2)
+#define WM_RELOAD  (WM_APP + 3)      /* sent by MontyShell after it rewrote wlc.ini */
 
 enum { TM_REFRESH = 1, TM_SYNC, TM_SCAN, TM_TIP };
 enum { BT_CLOSE, BT_MAX, BT_MIN, BT_SNAPR, BT_SNAPL, BT_PIN, BT_SHADE, BT_COUNT };
@@ -65,6 +66,7 @@ static HWND g_main, g_status;
 static HFONT g_fUi, g_fSmall, g_ovFont;
 static int  g_dark = 1, g_mgrTop = 0, g_auto = 1, g_sysApply = 1, g_bg = 0;
 static int  g_themeIdx = 0, g_iconOver = -1, g_hasCol = 0, g_presetAll = 0;
+static int  g_alpha = 255;                                                  /* title bar overlay opacity 0..255 */
 static int  g_showPin = 1, g_showShade = 1, g_showSnap = 1, g_hideG = 0;   /* optional buttons for every title bar */
 static void RecalcHide(void) {
     g_hideG = (g_showPin ? 0 : (1 << BT_PIN)) | (g_showShade ? 0 : (1 << BT_SHADE)) |
@@ -80,6 +82,7 @@ static wchar_t g_dir[MAX_PATH], g_themeDir[MAX_PATH], g_ini[MAX_PATH];
 static wchar_t g_exclude[512] = L";explorer.exe;";
 
 static void SetStatus(const wchar_t *fmt, ...);
+static void LoadConfig(void);
 static void ApplyTheme(int idx);
 static void ApplyLookAll(void);
 static const Theme *CurTheme(void) { return &g_eff; }

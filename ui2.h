@@ -256,6 +256,10 @@ static LRESULT CALLBACK MainProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         case IDC_O_RESTORE: SetStatus(RestoreSystemLook() ? L"Original system colours/fonts restored." : L"No backup found yet."); break;
         }
         return 0; }
+    case WM_RELOAD: {                                       /* MontyShell changed wlc.ini (theme / transparency / on-off) */
+        int old = g_themeIdx; LoadConfig(); RebuildEff();
+        if (g_themeIdx != old) { ApplyTheme(g_themeIdx); LabLoadFrom(g_themeIdx); }
+        SkinAlphaAll(); InvalidateRect(h, NULL, TRUE); return 0; }
     case WM_SHOWAPP: ShowWindow(h, SW_SHOWNORMAL); SetForegroundWindow(h); return 0;
     case WM_QUITAPP: SaveConfig(); KillTimer(h, TM_SYNC); SkinRemoveAll(); DestroyWindow(h); return 0;
     case WM_CLOSE:
